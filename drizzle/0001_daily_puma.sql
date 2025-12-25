@@ -1,0 +1,41 @@
+CREATE TABLE `orders` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int,
+	`productId` int NOT NULL,
+	`customerEmail` varchar(320) NOT NULL,
+	`customerName` text,
+	`customerLanguage` varchar(2) DEFAULT 'en',
+	`stripeSessionId` varchar(255),
+	`stripePaymentIntentId` varchar(255),
+	`paymentStatus` enum('pending','paid','failed','refunded') NOT NULL DEFAULT 'pending',
+	`amount` int NOT NULL,
+	`currency` varchar(3) NOT NULL DEFAULT 'EUR',
+	`downloadUrl` text,
+	`emailSent` int NOT NULL DEFAULT 0,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `orders_id` PRIMARY KEY(`id`),
+	CONSTRAINT `orders_stripeSessionId_unique` UNIQUE(`stripeSessionId`)
+);
+--> statement-breakpoint
+CREATE TABLE `products` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` text NOT NULL,
+	`nameAr` text,
+	`nameDe` text,
+	`nameEn` text,
+	`description` text,
+	`descriptionAr` text,
+	`descriptionDe` text,
+	`descriptionEn` text,
+	`price` int NOT NULL,
+	`originalPrice` int,
+	`currency` varchar(3) NOT NULL DEFAULT 'EUR',
+	`fileUrl` text,
+	`fileKey` text,
+	`productType` enum('book','course','pdf','equipment') NOT NULL DEFAULT 'book',
+	`isActive` int NOT NULL DEFAULT 1,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `products_id` PRIMARY KEY(`id`)
+);

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1766647905353,
+      "tag": "0000_fixed_proteus",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1766648311285,
+      "tag": "0001_daily_puma",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1766656163427,
+      "tag": "0002_peaceful_colleen_wing",
+      "breakpoints": true
+    }
+  ]
+}

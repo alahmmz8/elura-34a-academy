@@ -1,0 +1,17 @@
+# ENV SETUP GUIDE
+# هذا الملف دليل فقط – لا تضع مفاتيح حقيقية هنا
+
+# Database
+DATABASE_URL=mysql://user:password@host:port/database
+
+# JWT
+JWT_SECRET=YOUR_JWT_SECRET
+
+# Stripe
+STRIPE_PUBLIC_KEY=YOUR_STRIPE_PUBLIC_KEY
+STRIPE_SECRET_KEY=YOUR_STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET=YOUR_STRIPE_WEBHOOK_SECRET
+
+# Gmail
+GMAIL_USER=your-email@gmail.com
+GMAIL_PASSWORD=YOUR_GMAIL_APP_PASSWORD
